@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3311</title>
+<style>
+  body { background:#000; color:#fff; font-family:monospace; padding:20px; line-height:1.8; font-size:16px; }
+  .hidden { color:#000; }
+  input { background:#000; color:#fff; border:1px solid #fff; padding:10px; font-family:monospace; font-size:16px; width:80%; }
+  button { background:#000; color:#fff; border:1px solid #fff; padding:10px 20px; font-family:monospace; font-size:16px; cursor:pointer; margin-top:10px; }
+  a { color:#fff; }
+  .page { display:none; }
+  .page.active { display:block; }
+  .vigenere { color:#000; }
+</style>
+</head>
+<body>
+
+<div id="page1" class="page active">
+  <h1>3311</h1>
+  <p>3 · 3 · 1 · 1</p>
+  <p>Ⅰ. 3 · 3 · 1 · 1<br>
+     Ⅱ. 1 · 1 · 1 · 1 · 1<br>
+     Ⅲ. 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1<br>
+     Ⅳ. 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1 · 1</p>
+  <p>—</p>
+  <p>Не всё то, что видно, — правда.<br>
+     Не всё то, что скрыто, — ложь.</p>
+  <p>Введи ответ:</p>
+  <input id="answer" type="text">
+  <button onclick="check()">→</button>
+  <p id="result"></p>
+
+  <!-- 
+    3+3+1+1 = 8
+    8 = H
+    H — не буква. H — это шаг.
+    Считай не буквы. Считай строки.
+    Ⅰ — 4
+    Ⅱ — 5
+    Ⅲ — 9
+    Ⅳ — 15
+    4 · 5 · 9 · 15
+    Это не ответ. Это дверь.
+    Дверь открывается там, где ты начала.
+
+    СКРЫТЫЙ ШИФР ВИЖЕНЕРА:
+    Ключ: 3311
+    Текст: LXFOPV EF RNHR
+    Расшифруй — и ты получишь подсказку к продолжению.
+  -->
+
+  <p class="hidden">4 · 5 · 9 · 15<br>Это не ответ. Это дверь.<br>Дверь открывается там, где ты начала.</p>
+  <p class="vigenere">LXFOPV EF RNHR</p>
+  <p title="DEIO — ложный след. Vigenere key: 3311">3311</p>
+</div>
+
+<div id="page2" class="page">
+  <p>Ты молодец. Ты решила лёгкий этап.</p>
+  <p>Дальше — три этапа.</p>
+  <p>Цифры обманывают.<br>
+     Следуй буквам.<br>
+     Будь внимательнее.<br>
+     Невнимательность ведёт к ошибке.</p>
+  <p>—</p>
+  <p>Загадка спрятана на этом сайте.<br>
+     Найди её.<br>
+     Ответ — картина.</p>
+  <!-- Я — картина. Я — её лицо. Я — то, что ты видишь каждый день. Но не здесь. В файле, который ты расшифруешь. Ключ: 3311. Шифр: Виженер. -->
+  <p class="hidden">Я — картина. Я — её лицо. Я — то, что ты видишь каждый день. Но не здесь. В файле, который ты расшифруешь. Ключ: 3311. Шифр: Виженер.</p>
+  <p title="liz_vigenere_key_3311">3311</p>
+</div>
+
+<div id="pageTupik" class="page">
+  <p>Ты ошиблась.</p>
+  <p>Начни сначала.</p>
+  <button onclick="show('page1')">←</button>
+</div>
+
+<div id="page4" class="page">
+  <p>Qui cherche trouve.</p>
+  <p>—</p>
+  <p>LXFOPV EF RNHR</p>
+  <p title="Vigenere key: 3311">3311</p>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+}
+function check() {
+  var v = document.getElementById('answer').value.trim();
+  if (v === '8') {
+    show('page2');
+  } else if (v === 'DEIO' || v === 'deio') {
+    show('pageTupik');
+  } else {
+    document.getElementById('result').innerHTML = 'Не то. Попробуй ещё.';
+  }
+}
+</script>
+
+</body>
+</html>
